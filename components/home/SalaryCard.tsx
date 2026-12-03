@@ -137,7 +137,8 @@ const isStacker =
 
 const isStorekeeper =
   user?.position === "Кладовщик";
-
+const forecastMonthlySalary =
+  isStorekeeper || isStacker ? 35000 : 30000;
   const originalMainShifts =
     originalMainShiftsByMonth[
       currentMonthKey
@@ -282,9 +283,7 @@ const forecastMotivationPrice =
 
 const hourlyRate =
     originalMainShifts > 0
-      ? tariffs.monthlySalary[
-  isStorekeeper ? "storekeeper" : "default"
-] /
+      ? forecastMonthlySalary /
         originalMainShifts /
         11
       : 0;
@@ -292,9 +291,7 @@ const hourlyRate =
   const regularShiftSalary =
   originalMainShifts > 0
     ? (
-        tariffs.monthlySalary[
-  isStorekeeper ? "storekeeper" : "default"
-] +
+        forecastMonthlySalary +
         goal *
           forecastMotivationPrice *
           originalMainShifts
@@ -357,9 +354,7 @@ const extraNightShiftSalary =
 
     const shiftHourlyRate =
   shiftOriginalMainShifts > 0
-    ? tariffs.monthlySalary[
-        isStorekeeper ? "storekeeper" : "default"
-      ] /
+    ? forecastMonthlySalary /
       shiftOriginalMainShifts /
       11
     : 0;
@@ -367,9 +362,7 @@ const extraNightShiftSalary =
 const shiftRegularSalary =
   shiftOriginalMainShifts > 0
     ? (
-        tariffs.monthlySalary[
-          isStorekeeper ? "storekeeper" : "default"
-        ] +
+        forecastMonthlySalary +
         goal *
           forecastMotivationPrice *
           shiftOriginalMainShifts
@@ -509,7 +502,7 @@ const storekeeperTotalMainShifts =
 
 const storekeeperHourlyRate =
   storekeeperTotalMainShifts > 0
-    ? tariffs.monthlySalary.storekeeper /
+    ? forecastMonthlySalary /
       storekeeperTotalMainShifts /
       11
     : 0;
